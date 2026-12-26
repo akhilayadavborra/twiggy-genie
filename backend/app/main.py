@@ -4,7 +4,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.database import DATABASE_PATH
 from backend.init_db import initialize_database
 from backend.app.agent import router as agent_router
 from backend.app.routes import auth, me, restaurants, cart, orders
@@ -13,12 +12,9 @@ from mcp_server.server import mcp, app as mcp_http_app
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Seed the database only when it does not exist.
-    # Existing users, tokens, carts, and orders are preserved.
-    if not DATABASE_PATH.exists():
-        initialize_database()
+    # Always ensure all database tables and seed data exist.
+    initialize_database()
 
-    # FastMCP's session manager must run for the entire app lifetime.
     async with mcp.session_manager.run():
         yield
 
@@ -60,7 +56,6 @@ app.include_router(cart.router)
 app.include_router(orders.router)
 app.include_router(agent_router)
 
-
 @app.get("/health")
 def health_check():
     return {
@@ -69,6 +64,4 @@ def health_check():
     }
 
 
-# Mount after the API routes. The MCP app already defines its /mcp route.
-# Its session manager is started by this FastAPI app's lifespan above.
 app.mount("/", mcp_http_app)
