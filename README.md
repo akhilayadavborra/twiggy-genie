@@ -1,22 +1,32 @@
 # Twiggy Genie
 
-AI-powered food ordering through a conversational assistant and remote MCP tools.
+AI-powered food ordering through a conversational assistant and remote Model Context Protocol (MCP) tools.
+
+**Live demo:** https://twiggy-genie-kp82.onrender.com  
+**Backend API:** https://twiggy-genie-api-cqdz.onrender.com  
+**GitHub repository:** https://github.com/akhilayadavborra/twiggy-genie
 
 ## Stack
+
 - React + Vite frontend
 - FastAPI commerce backend
-- Google Gemini agent
+- Google Gemini conversational agent
 - Python MCP SDK using Streamable HTTP
 - SQLite database
 
 ## Features
-- Restaurant discovery, menus, dietary preferences and allergen filtering
+
+- Restaurant discovery and menu browsing
+- Dietary preference and allergen-aware filtering
 - User-specific carts and orders
 - Order preview and explicit confirmation
+- Additional approval for orders exceeding ₹2,000
 - Order tracking and cancellation
 - Authenticated MCP server exposing eight commerce tools
+- Multi-turn conversational ordering
 
 ## Dataset
+
 The supplied dataset contains 120 restaurants, 3,000 dishes and 40 sample intents across six Indian cities.
 
 ## Local setup
@@ -28,7 +38,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Add your own `GEMINI_API_KEY` to `.env`, then initialize and start the backend:
+Add your own `GEMINI_API_KEY` to `.env`. Then initialize and start the backend:
 
 ```powershell
 python -c "from backend.init_db import initialize_database; initialize_database()"
@@ -66,11 +76,11 @@ The returned token is used as a bearer token for authenticated API and MCP reque
 
 ## MCP
 
-Endpoint: `/mcp`
+**Endpoint:** `/mcp`  
+**Authentication:** `Authorization: Bearer <evaluation-token>`
 
-Bearer authentication: `Authorization: Bearer <evaluation-token>`
+Available tools:
 
-Tools:
 - `search_restaurants`
 - `get_menu`
 - `add_to_cart`
@@ -84,15 +94,21 @@ Tools:
 
 ## Current verification
 
-Locally verified during development:
-- 53 automated tests passed
-- Backend health endpoint responded successfully
-- Evaluation-token endpoint created a token
-- Authenticated Streamable HTTP MCP connection succeeded
-- All eight required MCP tools were discovered
-- Frontend production build succeeded
+Verified during development:
 
-The 25-intent end-to-end evaluation and public deployment must be run and verified in the submission environment before claiming completion.
+- 53 automated tests passed.
+- Backend health endpoint responded successfully after deployment.
+- Evaluation-token creation and onboarding were tested against the deployed backend.
+- Authenticated Streamable HTTP MCP connection succeeded locally.
+- All eight required MCP tools were discovered.
+- Frontend production build succeeded.
+- A 25-intent evaluation produced 25 non-empty API responses and 59 recorded tool calls.
+
+The 25-intent evaluation is documented in `evaluations/REVIEW.md`. A non-empty response does not establish semantic task success; dietary, budget, and end-to-end order behavior require separate validation.
+
+## Deployment note
+
+The application is deployed using Render. The free service uses ephemeral storage, so SQLite data may reset after service restarts or redeployments. Persistent database storage is recommended for production use.
 
 ## AI usage
 
