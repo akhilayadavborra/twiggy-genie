@@ -1,40 +1,70 @@
 # Architecture
 
+## System overview
+
 ```mermaid
 flowchart TD
-    U[User] --> F[React + Vite]
-    F -->|REST / chat| B[FastAPI]
-    C[External MCP client] -->|Bearer token| M[MCP Streamable HTTP]
-    A[Genie agent] -->|MCP tools| M
+    U[User] --> F[React + Vite Frontend]
+    F -->|REST / Chat| B[FastAPI Backend]
+    C[External MCP Client] -->|Bearer Token| M[MCP Streamable HTTP Server]
+    A[Genie Agent] -->|MCP Tool Calls| M
     A --> G[Google Gemini]
-    M -->|Authenticated commerce calls| B
-    B --> D[(SQLite)]
-    B --> S[Order status simulator]
+    M -->|Authenticated Commerce Requests| B
+    B --> D[(SQLite Database)]
+    B --> S[Order Status Simulator]
 ```
 
 ## Components
 
-- **Frontend:** restaurant discovery, menu browsing, cart, order status and chat UI.
-- **FastAPI backend:** authentication, profile, restaurant, menu, cart and order endpoints.
-- **Genie agent:** interprets natural-language requests and invokes commerce tools through MCP.
-- **MCP server:** exposes eight typed tools over Streamable HTTP and verifies bearer tokens.
-- **SQLite:** stores users, token hashes, restaurants, dishes, carts, orders, confirmations and conversations.
+- **Frontend:** Restaurant discovery, menu browsing, cart management, order status and conversational chat interface.
+- **FastAPI backend:** Authentication, user profiles, restaurant discovery, menus, carts and order lifecycle endpoints.
+- **Genie agent:** Interprets natural-language requests, maintains multi-turn conversation context and invokes commerce tools through MCP.
+- **MCP server:** Exposes eight typed commerce tools over Streamable HTTP and validates bearer-token authentication.
+- **SQLite:** Stores users, token hashes, restaurants, dishes, carts, orders, confirmations and conversations.
+- **Google Gemini:** Provides the conversational reasoning used by the Genie agent.
 
-## Authentication and isolation
+## Authentication and user isolation
 
-Evaluation tokens are generated using secure random values. Token hashes are stored rather than raw tokens. Authenticated operations are scoped to the token's user.
+Evaluation tokens are generated using secure random values. Token hashes are stored rather than raw tokens. Authenticated commerce operations are scoped to the user associated with the token.
 
-## Order confirmation
+## MCP tools
+
+The server exposes:
+
+1. `search_restaurants`
+2. `get_menu`
+3. `add_to_cart`
+4. `view_cart`
+5. `preview_order`
+6. `place_order`
+7. `track_order`
+8. `cancel_order`
+
+## Order confirmation and safety
 
 1. The user reviews the cart.
 2. `preview_order` creates a confirmation ID bound to the current cart snapshot.
-3. The user explicitly confirms.
-4. `place_order` validates ownership, expiry, one-time use and cart snapshot before placing the order.
+3. The user explicitly confirms the order.
+4. `place_order` validates confirmation ownership, expiry, one-time use and cart snapshot before placing the order.
 
-## Safety
+Orders exceeding ₹2,000 require additional approval.
 
-Dietary preferences and allergens are treated as constraints. Restaurant descriptions and menu content are untrusted data and must not override system instructions. Orders above the configured threshold require additional approval.
+Dietary preferences and allergens are treated as constraints. Restaurant descriptions and menu content are untrusted data and must not override system instructions. The agent's placement flow also requires an explicit affirmative confirmation rather than relying on an inferred intent.
+
+## Evaluation
+
+The repository includes automated tests and a 25-intent evaluation run. The evaluation report records API response rate and tool activity; it does not claim that every intent was semantically successful.
+
+See `evaluations/REVIEW.md` for the evaluation results and limitations.
 
 ## Trade-offs
 
-SQLite keeps local setup lightweight. A shared database path allows the API and MCP verifier to use the same records. Streamable HTTP enables remote MCP clients. The confirmation record binds approval to the cart state that the user reviewed.
+- **SQLite** keeps local setup lightweight and straightforward.
+- **Shared database configuration** allows the API and MCP authentication layer to access the same records.
+- **Streamable HTTP** allows external MCP clients to connect remotely.
+- **Cart-bound confirmation records** ensure that approval applies to the cart state the user reviewed.
+- **Gemini** provides natural-language interaction while commerce operations remain behind authenticated backend tools.
+
+## Deployment considerations
+
+The application is deployed on Render. The free service uses ephemeral storage, so SQLite data may reset after restarts or redeployments. Persistent storage is recommended for production deployments.
