@@ -113,3 +113,55 @@ The application is deployed using Render. The free service uses ephemeral storag
 ## AI usage
 
 ChatGPT was used for implementation planning, debugging, code review and documentation. Google Gemini is the conversational model used by the application.
+
+## REST API endpoints
+
+All authenticated endpoints require:
+
+`Authorization: Bearer <evaluation-token>`
+
+### Authentication
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/eval/token` | Create an evaluation user and bearer token |
+
+### Restaurants
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/restaurants` | Discover restaurants |
+| GET | `/api/restaurants/{restaurant_id}/menu` | Retrieve a restaurant menu |
+
+### User profile
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/me` | Retrieve the authenticated user's profile |
+| PUT | `/api/me/delivery-location` | Update delivery location |
+
+### Cart
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/cart` | View cart |
+| POST | `/api/cart/items` | Add an item |
+| PATCH | `/api/cart/items/{dish_id}` | Update a cart item |
+| DELETE | `/api/cart/items/{dish_id}` | Remove a cart item |
+| DELETE | `/api/cart` | Clear cart |
+
+### Orders
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/orders/preview` | Preview an order |
+| POST | `/api/orders/place` | Place a confirmed order |
+| GET | `/api/orders` | List orders |
+| GET | `/api/orders/{order_id}` | Retrieve order details |
+| POST | `/api/orders/{order_id}/simulate` | Simulate order status progression |
+| POST | `/api/orders/{order_id}/cancel` | Cancel an eligible order |
+
+### Genie agent
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/chat` | Send a conversational message to Genie |
+
+### Health
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Check backend service health |
