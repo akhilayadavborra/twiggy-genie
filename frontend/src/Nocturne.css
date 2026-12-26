@@ -1,0 +1,450 @@
+﻿/* TWIGGY GENIE — GLOW FOOD THEME */
+
+:root {
+  --nocturne-bg: #fff8f1;
+  --nocturne-plum: #30202a;
+  --nocturne-plum-2: #442536;
+  --nocturne-plum-3: #674052;
+  --nocturne-coral: #ff5738;
+  --nocturne-coral-dark: #ed432b;
+  --nocturne-rose: #ffe2d9;
+  --nocturne-text: #30202a;
+  --nocturne-muted: #88777b;
+  --nocturne-border: #f3e5dd;
+  --nocturne-shadow: 0 12px 35px rgba(110, 53, 34, .10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #fff8f1;
+}
+
+body {
+  color: #30202a;
+  background:
+    radial-gradient(ellipse at 5% 5%, rgba(255, 133, 75, .12), transparent 32%),
+    radial-gradient(ellipse at 95% 20%, rgba(255, 91, 91, .09), transparent 30%),
+    #fff8f1;
+}
+
+/* Main app and header */
+
+.dashboard {
+  background: transparent !important;
+  color: #30202a;
+}
+
+.dashboard-header {
+  background: rgba(255, 255, 255, .88) !important;
+  border-bottom: 1px solid #f4e5dc !important;
+  box-shadow: 0 5px 24px rgba(100, 48, 30, .06);
+  backdrop-filter: blur(18px);
+}
+
+.dashboard-header h1,
+.dashboard-header h2,
+.dashboard-welcome h1,
+.dashboard-welcome h2 {
+  color: #30202a !important;
+}
+
+.dashboard-welcome {
+  color: #30202a;
+}
+
+.full-page-section,
+.discovery-section,
+.menu-page,
+.cart-page,
+.genie-page {
+  color: #30202a;
+}
+
+/* Headings */
+
+.discovery-heading,
+.discovery-section h1,
+.discovery-section h2,
+.menu-page h1,
+.menu-page h2,
+.cart-page h1,
+.genie-page h1 {
+  color: #30202a !important;
+  letter-spacing: -.7px;
+}
+
+.discovery-heading,
+.dashboard-welcome h1 {
+  text-shadow: 0 2px 18px rgba(255, 116, 57, .12);
+}
+
+/* Glowing hero sections */
+
+.dashboard-welcome,
+.discovery-topline {
+  position: relative;
+}
+
+.dashboard-welcome {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 202, 91, .45), transparent 30%),
+    linear-gradient(120deg, #ff623e 0%, #ff7844 52%, #ff9c51 100%) !important;
+  color: white !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 15px 38px rgba(255, 91, 53, .23);
+}
+
+.dashboard-welcome h1,
+.dashboard-welcome h2,
+.dashboard-welcome p {
+  color: white !important;
+}
+
+/* Search and filters */
+
+.restaurant-search,
+.restaurant-search input {
+  background: white !important;
+  color: #30202a !important;
+}
+
+.restaurant-search {
+  border: 1px solid #f1ded4 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 20px rgba(125, 65, 43, .06);
+}
+
+.restaurant-search:focus-within {
+  border-color: #ff704b !important;
+  box-shadow: 0 0 0 4px rgba(255, 103, 65, .12),
+              0 8px 24px rgba(255, 103, 65, .10);
+}
+
+.restaurant-search input::placeholder {
+  color: #a99996 !important;
+}
+
+.rating-filter,
+.veg-filter {
+  background: white !important;
+  color: #51434a !important;
+  border: 1px solid #f0e1d9 !important;
+  border-radius: 14px !important;
+}
+
+.cuisine-row button,
+.cuisine-chip,
+.diet-option {
+  transition: .2s ease;
+}
+
+.cuisine-row button:hover,
+.cuisine-chip:hover,
+.diet-option:hover {
+  border-color: #ff7953 !important;
+  box-shadow: 0 5px 18px rgba(255, 100, 60, .13);
+  transform: translateY(-2px);
+}
+
+/* Restaurant cards */
+
+.restaurant-card {
+  background: #fff !important;
+  color: #30202a !important;
+  border: 1px solid #f4e7df !important;
+  border-radius: 22px !important;
+  overflow: hidden;
+  box-shadow: 0 7px 25px rgba(92, 49, 33, .07);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 38px rgba(255, 104, 63, .17);
+  border-color: #ffd1c2 !important;
+}
+
+.restaurant-card-image {
+  overflow: hidden;
+}
+
+.restaurant-card-image img {
+  transition: transform .4s ease;
+}
+
+.restaurant-card:hover .restaurant-card-image img {
+  transform: scale(1.055);
+}
+
+.restaurant-card-content {
+  background: white !important;
+  color: #30202a !important;
+}
+
+.restaurant-card h3,
+.restaurant-card h4,
+.restaurant-card p {
+  color: #30202a;
+}
+
+.restaurant-card p {
+  color: #88777b;
+}
+
+/* Buttons */
+
+button,
+.view-menu-button,
+.onboarding-submit {
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.view-menu-button,
+.onboarding-submit {
+  background: linear-gradient(115deg, #ff633e, #f04436) !important;
+  color: white !important;
+  border: 0 !important;
+  box-shadow: 0 7px 19px rgba(255, 82, 51, .25);
+  font-weight: 700 !important;
+}
+
+.view-menu-button:hover,
+.onboarding-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 10px 26px rgba(255, 82, 51, .35);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(255, 100, 62, .3) !important;
+  outline-offset: 3px;
+}
+
+/* Menu and food items */
+
+.menu-page,
+.menu-page > * {
+  color: #30202a;
+}
+
+.menu-page button {
+  border-radius: 12px;
+}
+
+.menu-page button:hover {
+  box-shadow: 0 5px 17px rgba(255, 100, 62, .15);
+}
+
+.menu-page [class*="dish"],
+.menu-page [class*="menu-item"] {
+  border-radius: 17px;
+}
+
+/* Cart */
+
+.cart-panel {
+  background: #fff !important;
+  color: #30202a !important;
+  border-color: #f2e3dc !important;
+  box-shadow: 0 12px 35px rgba(92, 49, 33, .09);
+}
+
+.cart-header,
+.cart-total {
+  color: #30202a !important;
+}
+
+.quantity-control button {
+  color: #f04d35 !important;
+  border-color: #ffd1c3 !important;
+  background: #fff5f0 !important;
+}
+
+/* Genie — warm glowing assistant */
+
+.genie-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 125, 76, .13), transparent 45%),
+    transparent !important;
+}
+
+.genie-chat-section {
+  background: #fff !important;
+  border: 1px solid #f4e2d9 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 12px 35px rgba(100, 48, 30, .08);
+}
+
+.genie-panel-header {
+  background: linear-gradient(115deg, #ff603d, #f04443) !important;
+  color: white !important;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 7px 23px rgba(255, 82, 51, .18);
+}
+
+.genie-panel-header h2,
+.genie-panel-header p,
+.genie-panel-header span {
+  color: white !important;
+}
+
+.genie-avatar {
+  background: linear-gradient(135deg, #ffb34f, #ff563d) !important;
+  box-shadow: 0 0 0 5px rgba(255, 116, 68, .13),
+              0 0 25px rgba(255, 103, 61, .35);
+}
+
+.genie-chat-messages {
+  background: #fffaf6 !important;
+}
+
+.genie-message {
+  border-radius: 17px !important;
+}
+
+.genie-chat-form input,
+.genie-chat-form textarea {
+  background: #fff !important;
+  border: 1px solid #f0ddd4 !important;
+  color: #30202a !important;
+  border-radius: 14px !important;
+}
+
+.genie-chat-form button {
+  background: linear-gradient(115deg, #ff633e, #f04436) !important;
+  color: white !important;
+  box-shadow: 0 5px 17px rgba(255, 82, 51, .22);
+}
+
+/* Bottom navigation */
+
+.bottom-navigation {
+  background: rgba(255, 255, 255, .94) !important;
+  border-top: 1px solid #f2e4dc !important;
+  box-shadow: 0 -7px 28px rgba(91, 46, 30, .07);
+  backdrop-filter: blur(20px);
+}
+
+.bottom-navigation button {
+  color: #99868a !important;
+  border-radius: 15px;
+}
+
+.bottom-navigation button.active,
+.bottom-navigation button[aria-current="page"] {
+  color: #f04d35 !important;
+  background: #fff0e9 !important;
+}
+
+.genie-nav-button {
+  background: linear-gradient(135deg, #ff9a43, #ff493d) !important;
+  color: white !important;
+  box-shadow: 0 0 0 5px rgba(255, 105, 62, .10),
+              0 7px 22px rgba(255, 79, 52, .34);
+}
+
+.cart-count-badge {
+  background: #ff493d !important;
+  color: white !important;
+}
+
+/* Onboarding */
+
+.onboarding-page {
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255, 153, 83, .16), transparent 30%),
+    radial-gradient(circle at 90% 85%, rgba(255, 91, 83, .11), transparent 30%),
+    #fff8f1 !important;
+}
+
+.onboarding-visual {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(255, 210, 100, .45), transparent 32%),
+    linear-gradient(145deg, #ff633e, #f04443) !important;
+  box-shadow: 0 18px 45px rgba(255, 83, 52, .22);
+}
+
+.onboarding-visual h1,
+.onboarding-visual h2,
+.onboarding-visual p {
+  color: white !important;
+}
+
+.onboarding-form-panel {
+  background: rgba(255, 255, 255, .94) !important;
+  border: 1px solid #f4e5dc !important;
+  box-shadow: 0 15px 40px rgba(95, 50, 35, .08);
+}
+
+.onboarding-form input,
+.onboarding-form select {
+  background: #fffaf6 !important;
+  border-color: #f0dfd7 !important;
+  color: #30202a !important;
+}
+
+.diet-option {
+  background: white !important;
+  border: 1px solid #f0dfd7 !important;
+  color: #51434a !important;
+  border-radius: 14px !important;
+}
+
+.diet-option.selected,
+.diet-option[aria-pressed="true"] {
+  background: #fff0e9 !important;
+  border-color: #ff7953 !important;
+  color: #e94b32 !important;
+  box-shadow: 0 0 0 3px rgba(255, 100, 62, .09);
+}
+
+/* Soft ambient glow */
+
+.restaurant-card,
+.cart-panel,
+.genie-chat-section,
+.onboarding-form-panel {
+  animation: glow-arrive .55s ease both;
+}
+
+@keyframes glow-arrive {
+  from {
+    opacity: .85;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .dashboard-welcome {
+    border-radius: 20px !important;
+  }
+
+  .restaurant-card {
+    border-radius: 17px !important;
+  }
+
+  .bottom-navigation {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
