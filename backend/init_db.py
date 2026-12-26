@@ -62,6 +62,8 @@ CREATE TABLE IF NOT EXISTS users (
     city TEXT,
     budget INTEGER,
     delivery_address TEXT,
+    delivery_lat REAL,
+    delivery_lng REAL,
     created_at TEXT NOT NULL
 );
 
@@ -201,6 +203,21 @@ def initialize_database():
 
         # Create tables.
         connection.executescript(SCHEMA)
+
+        # Safely add delivery coordinates to existing databases.
+        user_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(users)")
+        }
+
+        if "delivery_lat" not in user_columns:
+            connection.execute(
+                "ALTER TABLE users ADD COLUMN delivery_lat REAL"
+            )
+
+        if "delivery_lng" not in user_columns:
+            connection.execute(
+                "ALTER TABLE users ADD COLUMN delivery_lng REAL"
+            )
 
         # Insert restaurants.
         connection.executemany(
