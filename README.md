@@ -110,9 +110,14 @@ The 25-intent evaluation is documented in `evaluations/REVIEW.md`. A non-empty r
 
 The application is deployed using Render. The free service uses ephemeral storage, so SQLite data may reset after service restarts or redeployments. Persistent database storage is recommended for production use.
 
-## AI usage
+## AI usage log
 
-ChatGPT was used for implementation planning, debugging, code review and documentation. Google Gemini is the conversational model used by the application.
+| Tool | Usage |
+|---|---|
+| ChatGPT (OpenAI) | Implementation planning, debugging assistance, code review, test analysis and documentation support. |
+| Google Gemini | Conversational reasoning in the running Genie application. |
+
+ChatGPT was used as a development assistant. Google Gemini powers the application's natural-language food-ordering experience. Core application behavior is implemented through the backend, authenticated MCP tools and application logic.
 
 ## REST API endpoints
 
@@ -165,3 +170,24 @@ All authenticated endpoints require:
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/health` | Check backend service health |
+
+## Test access and feature status
+
+### Test access
+
+There are no pre-created username/password credentials. To create a test user, send a POST request to `/api/eval/token` with a profile containing dietary preferences, allergens, city and budget. Use the returned bearer token to access authenticated API and MCP operations.
+
+### Feature status
+
+| Feature | Status |
+|---|---|
+| Restaurant discovery and menu browsing | Implemented |
+| User authentication and profiles | Implemented |
+| Cart management | Implemented |
+| Order preview and explicit confirmation | Implemented |
+| Order tracking and cancellation | Implemented |
+| Authenticated MCP server and eight tools | Implemented |
+| Gemini-powered conversational agent | Implemented |
+| Automated backend tests | 53 tests passed |
+| 25-intent evaluation | Executed; see `evaluations/REVIEW.md` for limitations |
+
